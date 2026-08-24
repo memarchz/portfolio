@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teetuch Chansenah — ML &amp; MLOps Engineer</title>
+<meta name="description" content="Teetuch (March) Chansenah — Computer Engineering &amp; Digital Technology at Chulalongkorn University. Machine learning, computer vision, and the infrastructure that keeps models running.">
+<meta property="og:title" content="Teetuch Chansenah">
+<meta property="og:description" content="Computer Engineering student at Chulalongkorn University. Machine learning, computer vision, and MLOps.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080E1C;
+    --bg-2:#0D1528;
+    --grid:#17203A;
+    --line:#1E2A47;
+    --text:#E9EFFA;
+    --muted:#8695B0;
+    --cyan:#5BD1EE;
+    --amber:#FFB65C;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --wrap:1000px;
+    --gutter:150px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+  h1,h2,h3{margin:0;font-weight:600}
+  ul{margin:0;padding:0;list-style:none}
+  p{margin:0}
+
+  .skip{
+    position:absolute;left:-9999px;top:0;z-index:99;
+    background:var(--cyan);color:#04101A;padding:10px 16px;font:500 14px var(--mono);
+  }
+  .skip:focus{left:12px;top:12px}
+
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(8,14,28,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar__inner{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    height:60px;
+  }
+  .topbar__name{
+    font:600 13px/1 var(--mono);
+    letter-spacing:.08em;text-transform:uppercase;color:var(--text);
+  }
+  .topbar__name:hover{text-decoration:none;color:var(--cyan)}
+  .topbar__nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+  .topbar__nav::-webkit-scrollbar{display:none}
+  .topbar__nav a{
+    font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap;
+    transition:color .18s ease,border-color .18s ease;
+  }
+  .topbar__nav a:hover{color:var(--text);text-decoration:none}
+  .topbar__nav a.is-active{color:var(--cyan);border-bottom-color:var(--cyan)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px}
+  .hero__field{
+    position:absolute;inset:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 42%,transparent 92%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 42%,transparent 92%);
+  }
+  .hero__field svg{width:100%;height:100%;display:block;opacity:.9}
+  .hero__sweep{
+    position:absolute;top:0;bottom:0;width:26%;
+    background:linear-gradient(90deg,transparent,rgba(91,209,238,.07),transparent);
+    animation:sweep 11s linear infinite;
+  }
+  @keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(520%)}}
+  .cell{animation:blip 6s ease-in-out infinite}
+  @keyframes blip{0%,100%{opacity:.12}50%{opacity:.85}}
+
+  .hero__inner{position:relative}
+  .eyebrow{
+    font:500 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:22px;
+  }
+  .hero__name{
+    font-family:var(--cond);font-weight:700;
+    font-size:clamp(3.1rem,12vw,6.6rem);
+    line-height:.88;letter-spacing:-.02em;text-transform:uppercase;
+    margin-bottom:26px;
+  }
+  .hero__name span{display:block}
+  .hero__name span:last-child{color:var(--muted)}
+  .hero__lede{max-width:56ch;color:#C3CDDF;font-size:1.0625rem;margin-bottom:30px}
+  .hero__links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .hero__links a{
+    display:inline-flex;align-items:center;gap:8px;
+    font:500 12px/1 var(--mono);letter-spacing:.06em;
+    padding:11px 15px;border:1px solid var(--line);border-radius:2px;
+    background:var(--bg-2);color:var(--text);
+    transition:border-color .18s ease,color .18s ease,transform .18s ease;
+  }
+  .hero__links a:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none;transform:translateY(-1px)}
+  .hero__links svg{width:14px;height:14px;flex:none}
+  .hero__meta{
+    display:flex;align-items:center;gap:9px;
+    font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(255,182,92,.16);animation:breathe 2.8s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ---------- sections ---------- */
+  .section{
+    display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);
+    gap:0 44px;padding:78px 0;border-top:1px solid var(--line);
+    scroll-margin-top:60px;
+  }
+  code{font:400 .9em var(--mono);color:var(--cyan);background:rgba(91,209,238,.08);padding:1px 5px;border-radius:2px}
+  .section__title{
+    position:sticky;top:86px;align-self:start;
+    font:500 11px/1.5 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);
+  }
+  .section__title small{display:block;color:var(--muted);letter-spacing:.06em;margin-top:8px;text-transform:none;font-size:11px}
+
+  /* skills */
+  .skill{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--grid)}
+  .skill:first-child{padding-top:0}
+  .skill:last-child{border-bottom:0;padding-bottom:0}
+  .skill__label{font:400 12px/1.9 var(--mono);letter-spacing:.06em;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips li{
+    font:400 12.5px/1 var(--mono);padding:7px 10px;
+    border:1px solid var(--line);border-radius:2px;background:var(--bg-2);color:#D5DEEC;
+  }
+
+  /* items */
+  .items{display:flex;flex-direction:column;gap:14px}
+  .item{
+    position:relative;padding:26px;border:1px solid var(--line);border-radius:3px;
+    background:var(--bg-2);transition:border-color .2s ease,background .2s ease;
+  }
+  .item::before,.item::after{
+    content:"";position:absolute;width:14px;height:14px;
+    border:0 solid var(--cyan);opacity:0;transition:opacity .2s ease;
+  }
+  .item::before{top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
+  .item::after{bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
+  .item:hover{border-color:#2B3C63;background:#101A2F}
+  .item:hover::before,.item:hover::after{opacity:1}
+  .item__kind{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .item__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:6px}
+  .item__title{font-family:var(--cond);font-size:1.5rem;letter-spacing:-.01em;line-height:1.2}
+  .item__when{font:400 12px/1 var(--mono);letter-spacing:.04em;color:var(--amber);white-space:nowrap}
+  .item__where{font:400 13px/1.6 var(--mono);color:var(--muted);margin-bottom:16px}
+  .item__note{
+    border-left:2px solid var(--grid);padding-left:14px;margin-bottom:16px;
+    color:#C3CDDF;font-size:.95rem;
+  }
+  .bullets li{position:relative;padding-left:20px;margin-bottom:9px;color:#C3CDDF;font-size:.95rem}
+  .bullets li:last-child{margin-bottom:0}
+  .bullets li::before{
+    content:"";position:absolute;left:2px;top:.72em;
+    width:5px;height:5px;background:var(--cyan);opacity:.75;
+  }
+  .bullets strong{color:var(--text);font-weight:600}
+  .item__stack{margin-top:18px;padding-top:16px;border-top:1px solid var(--grid)}
+
+  /* education */
+  .edu__school{font-family:var(--cond);font-size:1.75rem;line-height:1.2;margin-bottom:6px}
+  .edu__line{font:400 13px/1.8 var(--mono);color:var(--muted)}
+  .edu__gpax{color:var(--amber)}
+
+  /* contact */
+  .contact__lede{max-width:48ch;color:#C3CDDF;margin-bottom:24px}
+  .contact__list li{
+    display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;
+    padding:13px 0;border-bottom:1px solid var(--grid);
+    font:400 13.5px/1.6 var(--mono);
+  }
+  .contact__list li:last-child{border-bottom:0}
+  .contact__key{color:var(--muted);letter-spacing:.06em}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px}
+  .foot{
+    display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;
+    font:400 11.5px/1.6 var(--mono);letter-spacing:.05em;color:var(--muted);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .section{grid-template-columns:1fr;gap:22px}
+    .section__title{position:static;top:auto}
+    .skill{grid-template-columns:1fr;gap:10px}
+    .hero{padding:64px 0 56px}
+    .item{padding:22px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px}
+    .topbar__name{display:none}
+    .topbar__nav{width:100%;justify-content:space-between;gap:16px}
+    .contact__list li{grid-template-columns:1fr;gap:2px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero__sweep,.cell,.dot{animation:none}
+    .cell{opacity:.5}
+    *{transition-duration:.01ms!important}
+  }
+  /* ---------- motion & interaction ---------- */
+
+  /* reading progress across the top edge */
+  .progress{
+    position:fixed;top:0;left:0;width:100%;height:2px;z-index:40;
+    background:linear-gradient(90deg,var(--cyan),var(--amber));
+    transform:scaleX(0);transform-origin:0 50%;
+    box-shadow:0 0 14px rgba(91,209,238,.55);
+  }
+
+  /* sparks that follow the pointer */
+  .sparks{position:fixed;inset:0;z-index:38;pointer-events:none;overflow:hidden}
+  .spark{
+    position:absolute;border-radius:50%;
+    background:var(--cyan);box-shadow:0 0 10px rgba(91,209,238,.85);
+    animation:spark-out .8s ease-out forwards;
+  }
+  .spark--amber{background:var(--amber);box-shadow:0 0 10px rgba(255,182,92,.85)}
+  @keyframes spark-out{
+    0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-170%) scale(.25)}
+  }
+
+  /* hero comes in on load, one line at a time */
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  .hero__inner > *{animation:rise .85s cubic-bezier(.2,.75,.3,1) both}
+  .hero__inner > :nth-child(1){animation-delay:.05s}
+  .hero__inner > :nth-child(2){animation-delay:.16s}
+  .hero__inner > :nth-child(3){animation-delay:.3s}
+  .hero__inner > :nth-child(4){animation-delay:.42s}
+  .hero__inner > :nth-child(5){animation-delay:.52s}
+
+  /* the name stays plain — no motion, no splitting, one line per part */
+  .hero__name{animation:none}
+
+  /* radar cells lit by the cursor */
+  #field rect.ping{animation:ping .9s ease-out}
+  @keyframes ping{0%{opacity:.95;fill:#5BD1EE}100%{opacity:.22;fill:#17203A}}
+
+  /* nav */
+  .topbar__nav a{position:relative}
+  .topbar__nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--cyan);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .28s cubic-bezier(.2,.75,.3,1);
+  }
+  .topbar__nav a:hover::after{transform:scaleX(1)}
+  .topbar__name{transition:color .2s ease}
+
+  /* blinking console cursor after each section label */
+  .cur{
+    display:inline-block;width:7px;height:1em;margin-left:7px;vertical-align:-2px;
+    background:var(--cyan);animation:blink 1.15s steps(1,end) infinite;
+  }
+  @keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+
+  /* buttons and chips */
+  .hero__links a:hover{box-shadow:0 0 0 1px rgba(91,209,238,.25),0 12px 28px -16px rgba(91,209,238,1)}
+  .chips li{transition:transform .2s cubic-bezier(.2,.75,.3,1),border-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .chips li:hover{
+    transform:translateY(-3px);border-color:var(--cyan);color:var(--cyan);
+    box-shadow:0 10px 22px -14px rgba(91,209,238,1);
+  }
+
+  /* cards: a spotlight tracks the pointer, light sweeps across on entry */
+  .item{transition:border-color .2s ease,background .2s ease,box-shadow .35s ease}
+  .item:hover{box-shadow:0 24px 48px -32px rgba(91,209,238,.75)}
+  .item:hover .item__kind{color:var(--cyan)}
+  .hud{
+    position:absolute;inset:0;border-radius:2px;overflow:hidden;pointer-events:none;
+    opacity:0;transition:opacity .35s ease;
+  }
+  .item:hover .hud{opacity:1}
+  .hud::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(91,209,238,.14),transparent 66%);
+  }
+  .hud::after{
+    content:"";position:absolute;top:-70%;left:0;width:28%;height:240%;
+    background:linear-gradient(90deg,transparent,rgba(214,240,255,.11),transparent);
+    transform:rotate(16deg) translateX(-340%);
+  }
+  .item:hover .hud::after{animation:sheen 1s cubic-bezier(.3,.6,.3,1) .05s}
+  @keyframes sheen{to{transform:rotate(16deg) translateX(640%)}}
+
+  /* contact rows */
+  .contact__key{transition:color .2s ease}
+  .contact__list li:hover .contact__key{color:var(--cyan)}
+
+  /* sections rise as they scroll into view */
+  @keyframes rise-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){
+      .item,.skill,.edu__school,.edu__line,.contact__lede,.contact__list li{
+        animation:rise-in linear both;
+        animation-timeline:view();
+        animation-range:entry 0% cover 22%;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .progress,.sparks{display:none}
+    .hero__inner > *,.cur,#field rect.ping{animation:none!important}
+    .item:hover .hud::after{animation:none}
+    .chips li:hover{transform:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="#top">Teetuch&nbsp;Chansenah</a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="hero__field" aria-hidden="true">
+      <svg id="field" viewBox="0 0 400 150" preserveAspectRatio="none"></svg>
+      <div class="hero__sweep"></div>
+    </div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Computer Engineering &amp; Digital Technology · Chulalongkorn University</p>
+      <h1 class="hero__name"><span>Teetuch</span><span>Chansenah</span></h1>
+      <p class="hero__lede">
+        I build machine learning systems end to end — cleaning the data, training the model,
+        and then packaging it into something that keeps running: containers, clusters, and dashboards
+        that show what the system is actually doing.
+      </p>
+      <ul class="hero__links">
+        <li><a href="mailto:marchzaza369@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          Email</a></li>
+        <li><a href="https://github.com/memarchz" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7 0-.7 0-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.4 18.3 5.7 18.3 5.7c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub</a></li>
+      </ul>
+      <p class="hero__meta"><span class="dot" aria-hidden="true"></span> Bangkok, Thailand · GMT+7</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <section class="section" id="skills">
+      <h2 class="section__title">Skills<small>Tools I reach for first</small></h2>
+      <div>
+        <div class="skill">
+          <div class="skill__label">Languages</div>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>JavaScript</li><li>C++</li><li>C</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill__label">MLOps / DevOps</div>
+          <ul class="chips"><li>Docker</li><li>Kubernetes</li><li>Grafana</li><li>Prometheus</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill__label">Machine learning</div>
+          <ul class="chips"><li>PyTorch</li><li>Scikit-learn</li><li>Pandas</li></ul>
+        </div>
+        <div class="skill">
+          <div class="skill__label">Data &amp; web</div>
+          <ul class="chips"><li>Kafka</li><li>Spark</li><li>React</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2 class="section__title">Projects<small>Coursework and self-driven work</small></h2>
+      <div class="items">
+
+        <article class="item">
+          <p class="item__kind">Course project · Data pipeline &amp; clustering</p>
+          <div class="item__head">
+            <h3 class="item__title">Predicting Health-Risk Zones in Bangkok</h3>
+          </div>
+          <p class="item__note">Which districts of Bangkok carry the most environmental health risk — and can complaint data tell you before the sensors do?</p>
+          <ul class="bullets">
+            <li>Engineered a data pipeline in Python and Pandas to merge and clean heterogeneous sources: Traffy Fondue citizen complaints and PM2.5 air quality sensor readings.</li>
+            <li>Segmented Bangkok districts into risk levels with <strong>K-Means clustering</strong>, surfacing correlations between environmental indicators and what residents were reporting.</li>
+            <li>Built visualisations that put the high-risk zones on a map, turning raw readings into something a decision-maker can act on.</li>
+          </ul>
+          <div class="item__stack"><ul class="chips"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>K-Means</li></ul></div>
+        </article>
+
+        <article class="item">
+          <p class="item__kind">Computer vision · Object detection</p>
+          <div class="item__head">
+            <h3 class="item__title">Vehicle Front-End Detection with YOLO26</h3>
+          </div>
+          <p class="item__note">Detecting the front face of a vehicle in the wild, where lighting and occlusion do most of the damage.</p>
+          <ul class="bullets">
+            <li><strong>Data cleaning</strong> — removed noise and corrected <code>car_front</code> annotations so the model trained on labels worth learning from.</li>
+            <li><strong>Training</strong> — trained YOLO26 with online augmentation, tracking <strong>mAP50</strong> to tune for detection accuracy.</li>
+            <li><strong>Failure analysis</strong> — evaluated the best checkpoint against validation data and categorised the errors it still made, mostly lighting and occlusion.</li>
+          </ul>
+          <div class="item__stack"><ul class="chips"><li>PyTorch</li><li>YOLO26</li><li>Data augmentation</li></ul></div>
+        </article>
+
+        <article class="item">
+          <p class="item__kind">Coursework · Deep learning</p>
+          <div class="item__head">
+            <h3 class="item__title">Precipitation Nowcasting with Neural Networks</h3>
+          </div>
+          <p class="item__note">Predicting rainfall intensity from multi-channel satellite imagery — short horizon, high stakes.</p>
+          <ul class="bullets">
+            <li>Built a PyTorch nowcasting system that reads multi-channel satellite imagery and predicts rainfall intensity.</li>
+            <li>Tuned CNN and feedforward architectures with <strong>BatchNorm</strong> and <strong>Dropout</strong> to sharpen spatial feature extraction and hold training stable.</li>
+            <li>Tracked every run in <strong>Weights &amp; Biases</strong>, using MSE and custom learning-rate schedulers to work the error down.</li>
+          </ul>
+          <div class="item__stack"><ul class="chips"><li>PyTorch</li><li>CNN</li><li>Weights &amp; Biases</li></ul></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2 class="section__title">Experience<small>2025 — 2026</small></h2>
+      <div class="items">
+
+        <article class="item">
+          <div class="item__head">
+            <h3 class="item__title">DevOps Intern</h3>
+            <span class="item__when">May 2025 — Jul 2025</span>
+          </div>
+          <p class="item__where">Nipa Technology · Bangkok, Thailand</p>
+          <p class="item__note">Evaluated and compared the performance of four Kubernetes ingress controllers deployed on Nipa Cloud.</p>
+          <ul class="bullets">
+            <li>Worked hands-on with cloud infrastructure — Kubernetes container orchestration and day-to-day cluster administration.</li>
+            <li>Stood up system monitoring dashboards in <strong>Prometheus</strong> and <strong>Grafana</strong>, reading real-time metrics to find bottlenecks and improve reliability.</li>
+            <li>Sat with senior engineers to learn how scalable systems are architected and where DevOps automation actually pays off.</li>
+          </ul>
+          <div class="item__stack"><ul class="chips"><li>Kubernetes</li><li>Prometheus</li><li>Grafana</li><li>Nipa Cloud</li></ul></div>
+        </article>
+
+        <article class="item">
+          <div class="item__head">
+            <h3 class="item__title">Frontend Developer</h3>
+            <span class="item__when">Aug 2025 — Jan 2026</span>
+          </div>
+          <p class="item__where">Friday Activity Club · Faculty of Engineering, Chulalongkorn University</p>
+          <p class="item__note">Built and improved a user-focused web app with Next.js and React, keeping integration smooth and the experience clear.</p>
+          <ul class="bullets">
+            <li>Developed and maintained the club's web application in <strong>Next.js</strong> and <strong>React</strong>, letting students reserve activities and track participation points.</li>
+            <li>Met weekly with the club committee to plan features and shape the interface around feedback from CEDT students.</li>
+            <li>Worked across the frontend–backend seam so activity schedules and student points always displayed accurately.</li>
+          </ul>
+          <div class="item__stack"><ul class="chips"><li>Next.js</li><li>React</li><li>JavaScript</li></ul></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <h2 class="section__title">Education</h2>
+      <div>
+        <h3 class="edu__school">Chulalongkorn University</h3>
+        <p class="edu__line">Computer Engineering &amp; Digital Technology (CEDT)</p>
+        <p class="edu__line">GPAX <span class="edu__gpax">3.76 / 4.00</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section__title">Contact</h2>
+      <div>
+        <p class="contact__lede">
+          Open to conversations about machine learning, computer vision, and MLOps work.
+          Email is the fastest way to reach me.
+        </p>
+        <ul class="contact__list">
+          <li><span class="contact__key">Email</span><a href="mailto:marchzaza369@gmail.com">marchzaza369@gmail.com</a></li>
+          <li><span class="contact__key">GitHub</span><a href="https://github.com/memarchz" target="_blank" rel="noopener">github.com/memarchz</a></li>
+          <li><span class="contact__key">Based in</span><span>Bangkok, Thailand</span></li>
+        </ul>
+        <!-- Add LinkedIn when you have the URL:
+        <li><span class="contact__key">LinkedIn</span><a href="https://www.linkedin.com/in/YOUR-HANDLE/" target="_blank" rel="noopener">linkedin.com/in/YOUR-HANDLE</a></li>
+        -->
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Teetuch Chansenah</span>
+    <span>Built with plain HTML &amp; CSS</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Radar-style field behind the hero — a coarse raster of cells, a few of them lit.
+  var svg = document.getElementById('field');
+  if (svg) {
+    var COLS = 40, ROWS = 15, SIZE = 10, NS = 'http://www.w3.org/2000/svg';
+    var frag = document.createDocumentFragment();
+    var lit = ['#5BD1EE', '#5BD1EE', '#5BD1EE', '#FFB65C'];
+    for (var r = 0; r < ROWS; r++) {
+      for (var c = 0; c < COLS; c++) {
+        var rect = document.createElementNS(NS, 'rect');
+        rect.setAttribute('x', c * SIZE + 0.5);
+        rect.setAttribute('y', r * SIZE + 0.5);
+        rect.setAttribute('width', SIZE - 1);
+        rect.setAttribute('height', SIZE - 1);
+        var hot = Math.random() < 0.055 && r < ROWS - 2;
+        if (hot) {
+          rect.setAttribute('fill', lit[Math.floor(Math.random() * lit.length)]);
+          rect.setAttribute('class', 'cell');
+          rect.style.animationDelay = (Math.random() * 6).toFixed(2) + 's';
+          rect.style.animationDuration = (4 + Math.random() * 5).toFixed(2) + 's';
+        } else {
+          rect.setAttribute('fill', '#17203A');
+          rect.setAttribute('opacity', (0.25 + Math.random() * 0.35).toFixed(2));
+        }
+        frag.appendChild(rect);
+      }
+    }
+    svg.appendChild(frag);
+  }
+
+  // Highlight the section you're currently reading.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.topbar__nav a'));
+  var map = {};
+  links.forEach(function (a) {
+    var el = document.querySelector(a.getAttribute('href'));
+    if (el) map[el.id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('is-active'); });
+          if (map[e.target.id]) map[e.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { obs.observe(document.getElementById(id)); });
+  }
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reading progress along the top edge.
+  var bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var queued = false;
+  function drawBar() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    queued = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(drawBar); }
+  }, { passive: true });
+  window.addEventListener('resize', drawBar);
+  drawBar();
+
+  // A blinking block after every section label, like a waiting prompt.
+  Array.prototype.forEach.call(document.querySelectorAll('.section__title'), function (h) {
+    var i = document.createElement('i');
+    i.className = 'cur';
+    i.setAttribute('aria-hidden', 'true');
+    var small = h.querySelector('small');
+    if (small) { h.insertBefore(i, small); } else { h.appendChild(i); }
+  });
+
+  // Cards get a spotlight that tracks the pointer.
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function (card) {
+    var hud = document.createElement('span');
+    hud.className = 'hud';
+    hud.setAttribute('aria-hidden', 'true');
+    card.appendChild(hud);
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  if (reduce) return;
+
+  // The GPAX counts up the first time it comes into view.
+  var gpax = document.querySelector('.edu__gpax');
+  if (gpax && 'IntersectionObserver' in window) {
+    var target = parseFloat(gpax.textContent);
+    var suffix = gpax.textContent.replace(/^\s*[\d.]+/, '');
+    if (!isNaN(target)) {
+      var counted = false;
+      new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting || counted) return;
+          counted = true;
+          obs.disconnect();
+          var start = performance.now();
+          (function tick(now) {
+            var p = Math.min(1, (now - start) / 1100);
+            var eased = 1 - Math.pow(1 - p, 3);
+            gpax.textContent = (target * eased).toFixed(2) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          })(start);
+        });
+      }, { threshold: 0.6 }).observe(gpax);
+    }
+  }
+
+  // The radar picks up whatever the cursor passes over.
+  var field = document.getElementById('field');
+  var hero = document.querySelector('.hero');
+  if (field && hero) {
+    var rects = field.querySelectorAll('rect');
+    var COLS = 40, ROWS = 15, lastPing = 0;
+    hero.addEventListener('pointermove', function (e) {
+      var now = performance.now();
+      if (now - lastPing < 55) return;
+      lastPing = now;
+      var b = field.getBoundingClientRect();
+      if (!b.width || !b.height) return;
+      var col = Math.floor((e.clientX - b.left) / b.width * COLS);
+      var row = Math.floor((e.clientY - b.top) / b.height * ROWS);
+      for (var i = 0; i < 3; i++) {
+        var c = col + Math.round((Math.random() - 0.5) * 5);
+        var r = row + Math.round((Math.random() - 0.5) * 4);
+        if (c < 0 || c >= COLS || r < 0 || r >= ROWS) continue;
+        var el = rects[r * COLS + c];
+        if (!el || el.classList.contains('cell') || el.classList.contains('ping')) continue;
+        el.classList.add('ping');
+        (function (node) {
+          setTimeout(function () { node.classList.remove('ping'); }, 900);
+        })(el);
+      }
+    });
+  }
+
+  // Sparks trailing the cursor. Mouse only — nothing to trail on a touchscreen.
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  var layer = document.createElement('div');
+  layer.className = 'sparks';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  var lastSpark = 0;
+  document.addEventListener('pointermove', function (e) {
+    var now = performance.now();
+    if (now - lastSpark < 65) return;
+    lastSpark = now;
+    var s = document.createElement('i');
+    s.className = 'spark' + (Math.random() < 0.25 ? ' spark--amber' : '');
+    var size = (2.5 + Math.random() * 3.5).toFixed(1) + 'px';
+    s.style.width = size;
+    s.style.height = size;
+    s.style.left = (e.clientX + (Math.random() - 0.5) * 18) + 'px';
+    s.style.top = (e.clientY + (Math.random() - 0.5) * 18) + 'px';
+    layer.appendChild(s);
+    setTimeout(function () { s.remove(); }, 820);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
